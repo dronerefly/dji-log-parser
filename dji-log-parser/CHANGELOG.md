@@ -6,6 +6,7 @@ Changes of the `dji-log-parser` library: the records, frames and details it read
 
 ### Breaking changes
 
+- API: the dates are those of [jiff](https://docs.rs/jiff) in place of chrono, which is no longer maintained: `Timestamp` for `DateTime<Utc>`, `civil::DateTime` for `NaiveDateTime` (`GroundStationPushData.local_time`) and `civil::Date` for `NaiveDate` (`SmartBatteryStatic.production_date`). In JSON, the dates no longer have the zeros that end their fraction of a second: `09:14:05.36Z` in place of `09:14:05.360Z`.
 - Records: `Camera` has a new public field, `photo_state`, and `RCDisplayField` has three, `is_shutter_pressed`, `is_c1_pressed` and `is_c2_pressed`: code that builds them must add them.
 - Records: the flight modes 46 and 50 to 55 are `Timelapse`, `POI`, `SmartTrack`, `MotorStopLanding`, `PreManual`, `Normal` and `Sport`, instead of `Unknown`.
 - Records: the drone types 101, 106, 123 and 164 are `SpectaAir`, `SpectaMini`, `SkyroverX1` and `SkyroverS1`, 33 is `Matrice210` as 28, 34 is `AgrasMG1` as 19, and the IMU initialization failure 2 is `GyroDead`, instead of `Unknown`.

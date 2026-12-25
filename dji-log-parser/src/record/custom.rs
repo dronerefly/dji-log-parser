@@ -1,8 +1,11 @@
 use binrw::binread;
-use chrono::{DateTime, Datelike, Utc};
+use jiff::tz::Offset;
+use jiff::Timestamp;
 use serde::Serialize;
 #[cfg(target_arch = "wasm32")]
 use tsify_next::Tsify;
+
+use crate::utils::timestamp_millis;
 
 #[binread]
 #[derive(Serialize, Debug)]
@@ -20,13 +23,13 @@ pub struct Custom {
     /// In seconds up to v2, then in milliseconds
     #[br(
         map = |x: i64| if version <= 2 {
-            DateTime::from_timestamp(x, 0)
+            Timestamp::from_second(x).unwrap_or_default()
         } else {
-            DateTime::from_timestamp(x / 1000, (x % 1000 * 1_000_000) as u32)
-        }.unwrap_or_default(),
+            timestamp_millis(x)
+        },
         // We ensure the year is between 2010 and 2100 to avoid invalid data
-        assert(update_timestamp.year() > 2010 && update_timestamp.year() < 2100)
+        assert((2011..2100).contains(&Offset::UTC.to_datetime(update_timestamp).year()))
     )]
     #[cfg_attr(target_arch = "wasm32", tsify(type = "string"))]
-    pub update_timestamp: DateTime<Utc>,
+    pub update_timestamp: Timestamp,
 }

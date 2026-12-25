@@ -1,5 +1,5 @@
 use binrw::binread;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::Serialize;
 #[cfg(target_arch = "wasm32")]
 use tsify_next::Tsify;
@@ -23,9 +23,9 @@ pub struct Recover {
     pub aircraft_sn: String,
     #[br(count = 32, map = c_string)]
     pub aircraft_name: String,
-    #[br(map = |x: i64| DateTime::from_timestamp(x, 0).unwrap_or_default())]
+    #[br(map = |x: i64| Timestamp::from_second(x).unwrap_or_default())]
     #[cfg_attr(target_arch = "wasm32", tsify(type = "string"))]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     #[br(count = serial_length(length), map = c_string)]
     pub camera_sn: String,
     #[br(count = serial_length(length), map = c_string)]

@@ -1,11 +1,11 @@
 use binrw::binread;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::Serialize;
 #[cfg(target_arch = "wasm32")]
 use tsify_next::Tsify;
 
 use crate::record::protobuf::{fields, Value};
-use crate::utils::c_string;
+use crate::utils::{c_string, timestamp_millis};
 
 /// Information about the aircraft, written once per flight in recent logs: a header, then a
 /// message encoded as protocol buffers.
@@ -28,11 +28,9 @@ pub struct AircraftInfo {
     /// Length of the message, then the zero and the flags in the high byte
     #[br(temp)]
     message_length: u32,
-    #[br(map = |x: i64| {
-        DateTime::from_timestamp(x / 1000, (x % 1000 * 1_000_000) as u32).unwrap_or_default()
-    })]
+    #[br(map = timestamp_millis)]
     #[cfg_attr(target_arch = "wasm32", tsify(type = "string"))]
-    pub timestamp: DateTime<Utc>,
+    pub timestamp: Timestamp,
     #[br(temp)]
     #[br(count = message_length & 0x7FFF_FFFF)]
     message: Vec<u8>,
@@ -134,7 +132,7 @@ mod tests {
             "0000000000000000000000000000",
         ));
 
-        assert_eq!(info.timestamp.to_rfc3339(), "2025-05-10T03:46:53.364+00:00");
+        assert_eq!(info.timestamp.to_string(), "2025-05-10T03:46:53.364Z");
         let AircraftInfoMessage::SerialNumbers(serial_numbers) = info.message else {
             panic!("not serial numbers: {:?}", info.message);
         };

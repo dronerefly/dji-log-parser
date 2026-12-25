@@ -1,6 +1,6 @@
 use binrw::io::{Read, Seek};
 use binrw::{binread, BinRead, BinResult, Endian};
-use chrono::NaiveDate;
+use jiff::civil::Date;
 use serde::Serialize;
 #[cfg(target_arch = "wasm32")]
 use tsify_next::Tsify;
@@ -101,7 +101,7 @@ pub struct SmartBatteryStatic {
     pub full_voltage: u32,
     #[br(map = production_date)]
     #[cfg_attr(target_arch = "wasm32", tsify(type = "string | null"))]
-    pub production_date: Option<NaiveDate>,
+    pub production_date: Option<Date>,
     serial_number: u16,
     /// Manufacturer of the cells, such as `ATL`
     #[br(count = 10, map = c_string)]
@@ -126,12 +126,13 @@ impl SmartBatteryStatic {
 }
 
 /// Date packed in 16 bits: years since 1980, month and day.
-fn production_date(date: u16) -> Option<NaiveDate> {
-    NaiveDate::from_ymd_opt(
-        1980 + i32::from(date >> 9),
-        u32::from((date >> 5) & 0xF),
-        u32::from(date & 0x1F),
+fn production_date(date: u16) -> Option<Date> {
+    Date::new(
+        1980 + (date >> 9) as i16,
+        ((date >> 5) & 0xF) as i8,
+        (date & 0x1F) as i8,
     )
+    .ok()
 }
 
 #[binread]
@@ -271,7 +272,7 @@ mod tests {
         assert_eq!(info.designed_capacity, 3850);
         assert_eq!(info.loop_times, 11);
         assert_eq!(info.full_voltage, 15400);
-        assert_eq!(info.production_date, NaiveDate::from_ymd_opt(2018, 10, 20));
+        assert_eq!(info.production_date, Date::new(2018, 10, 20).ok());
         assert_eq!(info.manufacturer, "TL NVT");
         assert_eq!(info.model, "M240");
         assert_eq!(info.battery_life, 100);

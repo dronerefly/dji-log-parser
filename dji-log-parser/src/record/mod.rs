@@ -627,10 +627,7 @@ mod tests {
         let Record::Custom(custom) = read(2, raw_record(5, &content)) else {
             panic!("not a Custom record");
         };
-        assert_eq!(
-            custom.update_timestamp.to_rfc3339(),
-            "2014-12-11T08:48:56+00:00"
-        );
+        assert_eq!(custom.update_timestamp.to_string(), "2014-12-11T08:48:56Z");
     }
 
     #[test]

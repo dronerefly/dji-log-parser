@@ -348,7 +348,7 @@ expression: "summarize(fixture(\"v14_mini4pro.txt\"),\nSome(keychains(\"v14_mini
       "index": 541,
       "frame": {
         "custom": {
-          "dateTime": "2024-09-01T12:56:43.640Z",
+          "dateTime": "2024-09-01T12:56:43.64Z",
           "time": 54.1
         },
         "osd": {

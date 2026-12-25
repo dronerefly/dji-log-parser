@@ -345,7 +345,7 @@ expression: "summarize(fixture(\"v10_phantom4pro.txt\"), None)"
       "index": 86,
       "frame": {
         "custom": {
-          "dateTime": "2017-06-29T17:15:58.490Z",
+          "dateTime": "2017-06-29T17:15:58.49Z",
           "time": 40.7
         },
         "osd": {

@@ -2,7 +2,7 @@ use serde::Serialize;
 #[cfg(target_arch = "wasm32")]
 use tsify_next::Tsify;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 use crate::layout::details::{Details, Platform, ProductType};
 
@@ -40,7 +40,7 @@ pub struct FrameDetails {
     pub app_version: String,
     /// Start time of the log, none in the oldest logs which don't record it
     #[cfg_attr(target_arch = "wasm32", tsify(optional, type = "string"))]
-    pub start_time: Option<DateTime<Utc>>,
+    pub start_time: Option<Timestamp>,
     /// Model of the aircraft
     pub product_type: ProductType,
 }
@@ -61,7 +61,7 @@ impl From<Details> for FrameDetails {
             rc_sn: value.rc_sn.clone(),
             app_platform: value.app_platform.clone(),
             app_version: value.app_version.clone(),
-            start_time: (value.start_time.timestamp() != 0).then_some(value.start_time),
+            start_time: (value.start_time.as_second() != 0).then_some(value.start_time),
             product_type: value.product_type,
         }
     }

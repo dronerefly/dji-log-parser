@@ -14,7 +14,7 @@ expression: "summarize(fixture(\"v8_mavicpro.txt\"), None)"
     "needsUpload": 1,
     "recordLineCount": 4982,
     "detailInfoChecksum": 12345,
-    "startTime": "2018-06-19T23:00:38.600Z",
+    "startTime": "2018-06-19T23:00:38.6Z",
     "longitude": -106.21647147934638,
     "latitude": 39.96119304422351,
     "totalDistance": 1609.3817,
@@ -345,7 +345,7 @@ expression: "summarize(fixture(\"v8_mavicpro.txt\"), None)"
       "index": 2490,
       "frame": {
         "custom": {
-          "dateTime": "2018-06-19T23:04:47.660Z",
+          "dateTime": "2018-06-19T23:04:47.66Z",
           "time": 249.0
         },
         "osd": {

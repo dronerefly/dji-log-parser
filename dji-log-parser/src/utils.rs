@@ -1,4 +1,5 @@
 use binrw::{parser, BinResult, Error};
+use jiff::Timestamp;
 
 use std::io::{Read, Seek, SeekFrom};
 
@@ -258,6 +259,11 @@ pub fn append_message(messages: &mut String, message: &str) {
         messages.push_str("; ");
     }
     messages.push_str(message);
+}
+
+/// The date of a number of milliseconds since 1970, 1970 for one that is no date
+pub fn timestamp_millis(milliseconds: i64) -> Timestamp {
+    Timestamp::from_millisecond(milliseconds.max(0)).unwrap_or_default()
 }
 
 /// Reads a string of a fixed size field: it ends at the first `\0`, the bytes after it are

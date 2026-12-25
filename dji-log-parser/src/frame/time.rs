@@ -4,7 +4,7 @@
 //! time, the OSD records that share one are merged in the same frame. Logs without flight time
 //! (A2 flight controller) use the date of the Custom records instead.
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 use super::Frame;
 
@@ -20,7 +20,7 @@ pub(super) struct FrameTimer {
     /// Whether a frame had a flight time
     has_fly_time: bool,
     /// Date of the first frame with a date
-    first_date_time: Option<DateTime<Utc>>,
+    first_date_time: Option<Timestamp>,
     /// Clock of the last frame, in seconds
     clock: f64,
     /// Difference between the time and the clock, which changes when the clock restarts
@@ -58,12 +58,13 @@ impl FrameTimer {
         self.has_fly_time |= fly_time > 0.0;
         if self.has_fly_time {
             fly_time
-        } else if frame.custom.date_time == DateTime::<Utc>::default() {
+        } else if frame.custom.date_time == Timestamp::UNIX_EPOCH {
             // No Custom record yet
             self.clock
         } else {
             let first_date_time = *self.first_date_time.get_or_insert(frame.custom.date_time);
-            (frame.custom.date_time - first_date_time).num_milliseconds() as f64 / 1000.0
+            let since = frame.custom.date_time.duration_since(first_date_time);
+            since.as_millis() as f64 / 1000.0
         }
     }
 }
@@ -71,7 +72,7 @@ impl FrameTimer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use chrono::TimeDelta;
+    use jiff::SignedDuration;
 
     fn times(frames: impl IntoIterator<Item = Frame>) -> Vec<f64> {
         let mut timer = FrameTimer::default();
@@ -128,11 +129,11 @@ mod tests {
 
     #[test]
     fn time_of_the_frames_without_flight_time_is_their_date() {
-        let start = DateTime::<Utc>::default() + TimeDelta::days(10_000);
+        let start = Timestamp::UNIX_EPOCH + SignedDuration::from_hours(240_000);
         let mut frames = vec![frame(0.0)];
         frames.extend([0, 202, 405, 607, 709].map(|milliseconds| {
             let mut frame = frame(0.0);
-            frame.custom.date_time = start + TimeDelta::milliseconds(milliseconds);
+            frame.custom.date_time = start + SignedDuration::from_millis(milliseconds);
             frame
         }));
         assert_times(&times(frames), &[0.0, 0.0, 0.202, 0.405, 0.607, 0.709]);

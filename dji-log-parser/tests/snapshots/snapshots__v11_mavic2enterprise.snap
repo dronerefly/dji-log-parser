@@ -687,7 +687,7 @@ expression: "summarize(fixture(\"v11_mavic2enterprise.txt\"), None)"
       "index": 2051,
       "frame": {
         "custom": {
-          "dateTime": "2018-11-20T22:04:47.170Z",
+          "dateTime": "2018-11-20T22:04:47.17Z",
           "time": 205.2
         },
         "osd": {

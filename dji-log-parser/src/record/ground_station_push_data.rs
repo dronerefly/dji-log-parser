@@ -1,5 +1,7 @@
 use binrw::binread;
-use chrono::{DateTime, NaiveDateTime};
+use jiff::civil::DateTime;
+use jiff::tz::Offset;
+use jiff::Timestamp;
 use serde::Serialize;
 #[cfg(target_arch = "wasm32")]
 use tsify_next::Tsify;
@@ -34,7 +36,7 @@ pub struct GroundStationPushData {
     /// Time of the clock of the drone, in a time zone that isn't known: often the local time
     #[br(calc = local_time(seconds, nanoseconds))]
     #[cfg_attr(target_arch = "wasm32", tsify(type = "string"))]
-    pub local_time: NaiveDateTime,
+    pub local_time: DateTime,
     #[br(temp)]
     _unknown2: u8,
     pub gps_num: u8,
@@ -62,10 +64,10 @@ const MIN_LENGTH: u16 = 58;
 /// Length up to the geoid height
 const GEOID_END: u16 = 70;
 
-fn local_time(seconds: u32, nanoseconds: u32) -> NaiveDateTime {
-    DateTime::from_timestamp(seconds.into(), nanoseconds)
-        .unwrap_or_default()
-        .naive_utc()
+fn local_time(seconds: u32, nanoseconds: u32) -> DateTime {
+    let nanoseconds = i32::try_from(nanoseconds).unwrap_or(i32::MAX);
+    let time = Timestamp::new(seconds.into(), nanoseconds).unwrap_or_default();
+    Offset::UTC.to_datetime(time)
 }
 
 #[cfg(test)]
@@ -98,7 +100,7 @@ mod tests {
         assert_eq!(data.latitude, 51.732405192162524);
         assert_eq!(data.height, 50.2875);
         assert_eq!(data.yaw, -61.1);
-        assert_eq!(data.local_time.to_string(), "2025-01-08 11:41:01.055064685");
+        assert_eq!(data.local_time.to_string(), "2025-01-08T11:41:01.055064685");
         assert_eq!(data.gps_num, 39);
         assert_eq!(data.home_longitude, 14.293437412889812);
         assert_eq!(data.home_latitude, 51.732406833014906);

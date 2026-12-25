@@ -1,5 +1,5 @@
 use binrw::binread;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use num_enum::FromPrimitive;
 use serde::Serialize;
 use std::io::SeekFrom;
@@ -7,7 +7,7 @@ use std::io::SeekFrom;
 use tsify_next::Tsify;
 
 use crate::record::recover::Recover;
-use crate::utils::c_string;
+use crate::utils::{c_string, timestamp_millis};
 
 /// Value of `detail_info_checksum` in the details of the logs before version 12, at byte 87
 pub(crate) const DETAIL_INFO_CHECKSUM: i32 = 12345;
@@ -32,8 +32,8 @@ pub struct Details {
     pub record_line_count: i32,
     pub detail_info_checksum: i32,
     #[cfg_attr(target_arch = "wasm32", tsify(type = "string"))]
-    #[br(map = |x: i64| DateTime::from_timestamp(x / 1000, (x % 1000 * 1000000) as u32).unwrap_or_default())]
-    pub start_time: DateTime<Utc>,
+    #[br(map = timestamp_millis)]
+    pub start_time: Timestamp,
     /// degrees
     pub longitude: f64,
     /// degrees
