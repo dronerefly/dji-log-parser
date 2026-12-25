@@ -4,6 +4,22 @@ Changes of the `dji-log-parser-js` package, the JavaScript bindings of `dji-log-
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-25
+
+### Breaking changes
+
+- The dates no longer have the zeros that end their fraction of a second: `09:14:05.36Z` in place of `09:14:05.360Z`. They are still ISO 8601, read by `new Date()`.
+- More flight modes, drone types and product types have a name instead of their number, from `dji-log-parser` 0.10.0.
+
+### Added
+
+- Frames: `app.status` and `app.statusLevel`, `camera.continuesSeries`, and the buttons of the remote controller in the logs without RC records, from `dji-log-parser` 0.10.0.
+- Records: `Camera.photoState`, and `RCDisplayField.isShutterPressed`, `isC1Pressed` and `isC2Pressed`, from `dji-log-parser` 0.10.0.
+
+### Fixed
+
+- Frames: the photos of the bursts and exposure brackets, the battery cells of the Matrice 4D series and the battery temperature of the logs before version 8, from `dji-log-parser` 0.10.0.
+
 ## [0.9.0] - 2026-12-12
 
 ### Added

@@ -4,6 +4,8 @@ Changes of the `dji-log-parser` library: the records, frames and details it read
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-25
+
 ### Breaking changes
 
 - API: the dates are those of [jiff](https://docs.rs/jiff) in place of chrono, which is no longer maintained: `Timestamp` for `DateTime<Utc>`, `civil::DateTime` for `NaiveDateTime` (`GroundStationPushData.local_time`) and `civil::Date` for `NaiveDate` (`SmartBatteryStatic.production_date`). In JSON, the dates no longer have the zeros that end their fraction of a second: `09:14:05.36Z` in place of `09:14:05.360Z`.
