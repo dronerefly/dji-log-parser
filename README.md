@@ -4,6 +4,18 @@
 [![docs.rs](https://docs.rs/dji-log-parser/badge.svg)](https://docs.rs/dji-log-parser)
 [![npm](https://img.shields.io/npm/v/dji-log-parser-js.svg)](https://www.npmjs.com/package/dji-log-parser-js)
 
+> [!NOTE]
+> **Part of [DroneRefly](https://github.com/dronerefly/dronerefly)**, open source tools for the flight
+> logs of every drone.
+>
+> [`dronerefly-flight-log`](https://github.com/dronerefly/dronerefly/tree/main/crates/dronerefly-flight-log) is now the first choice to
+> read flight logs, and supports more formats: DJI, ArduPilot, PX4, Betaflight and others. It is
+> built on this library, which stays the one for the raw records of DJI logs.
+>
+> To just look at a flight, open its log in the [DroneRefly app](https://app.dronerefly.com).
+
+---
+
 dji-log-parser is a Rust library that reads DJI flight logs (`DJIFlightRecord_*.txt`), for data
 analysis, forensics, incident investigation or flight review. It supports every log version, from
 the Phantom 3 and Inspire 1 to the latest drones, encrypted logs included, and decodes them into

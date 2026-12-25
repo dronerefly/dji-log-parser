@@ -1,5 +1,16 @@
 # dji-log-parser-js
 
+> **Part of [DroneRefly](https://github.com/dronerefly/dronerefly)**, open source tools for the flight
+> logs of every drone.
+>
+> [`@dronerefly/flight-log`](https://github.com/dronerefly/dronerefly/tree/main/crates/dronerefly-flight-log-js/js) is now the first choice to
+> read flight logs, and supports more formats: DJI, ArduPilot, PX4, Betaflight and others. It is
+> built on the same parser as this package, which stays the one for the raw records of DJI logs.
+>
+> To just look at a flight, open its log in the [DroneRefly app](https://app.dronerefly.com).
+
+---
+
 A powerful JavaScript library for parsing DJI txt logs with support for all log versions and encryptions.
 
 ## Features
